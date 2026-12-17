@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TRACE-VLA grounds each driving waypoint in scene evidence and expands trajectory search when uncertainty warrants it. AAAI 2027 by Zhiguo Zhao and colleagues.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TRACE-VLA · AAAI 2027">
+  <meta property="og:description" content="Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning">
+  <meta property="og:url" content="https://zhiguozhao.github.io/TRACE-VLA/">
+  <meta property="og:image" content="https://zhiguozhao.github.io/TRACE-VLA/assets/images/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TRACE-VLA title and six camera views of a turn with path-adjacent pedestrians">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="TRACE-VLA: Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning">
+  <meta name="citation_author" content="Zhao, Zhiguo">
+  <meta name="citation_author" content="Chen, Kun">
+  <meta name="citation_author" content="Hu, Xiaoxi">
+  <meta name="citation_author" content="Zhao, Cairong">
+  <meta name="citation_author" content="Zhao, Cong">
+  <meta name="citation_author" content="Ji, Yuxiong">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
+  <meta name="citation_pdf_url" content="https://zhiguozhao.github.io/files/TRACE-VLA.pdf">
+  <link rel="canonical" href="https://zhiguozhao.github.io/TRACE-VLA/">
+  <link rel="icon" href="assets/icons/trace.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" type="module"></script>
+  <title>TRACE-VLA · AAAI 2027</title>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><img src="assets/icons/trace.svg" width="29" height="29" alt=""> TRACE-VLA</a>
+      <nav aria-label="Page sections">
+        <a href="#method">Method</a>
+        <a href="#demo">Demo</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container" aria-labelledby="project-name">
+      <p class="venue"><span></span> AAAI 2027</p>
+      <h1 id="project-name">TRACE<span>-</span>VLA</h1>
+      <p class="paper-title">Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning</p>
+      <ul class="authors" aria-label="Authors">
+        <li><a href="https://zhiguozhao.github.io/en/">Zhiguo Zhao</a><sup>1</sup></li>
+        <li>Kun Chen<sup>1</sup></li>
+        <li>Xiaoxi Hu<sup>2</sup></li>
+        <li>Cairong Zhao<sup>3</sup></li>
+        <li><a href="https://zhaocong828.github.io/cn/">Cong Zhao</a><sup>1*</sup></li>
+        <li>Yuxiong Ji<sup>1*</sup></li>
+      </ul>
+      <div class="affiliations">
+        <p><sup>1</sup> The Key Laboratory of Road and Traffic Engineering, Ministry of Education, Tongji University, Shanghai 201804, China</p>
+        <p><sup>2</sup> State Key Laboratory of Intelligent Green Vehicle and Mobility, School of Vehicle and Mobility, Tsinghua University, Beijing, China</p>
+        <p><sup>3</sup> School of Computer Science and Technology, Tongji University, Shanghai, China <span class="correspondence">* Corresponding authors</span></p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="https://zhiguozhao.github.io/files/TRACE-VLA.pdf">Paper <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/ZhiguoZhao/TRACE-VLA">Code <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#demo">Demo <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#citation">BibTeX</a>
+      </div>
+      <p class="summary">TRACE-VLA grounds each future waypoint in scene evidence, uses uncertainty to decide when to search more, and uses risk to choose a trajectory.</p>
+    </section>
+
+    <section class="container planning-section" id="demo" aria-labelledby="demo-title">
+      <div class="planning">
+        <div class="planning-head">
+          <h2 id="demo-title">Planning cases</h2>
+          <p>nuScenes · Paper Figure 3</p>
+        </div>
+        <div class="case-tabs" role="tablist" aria-label="Planning cases">
+          <button id="case-tab-1" role="tab" type="button" aria-selected="true" aria-controls="case-panel"><span class="case-number">01</span> Pedestrians near a turn</button>
+          <button id="case-tab-2" role="tab" type="button" aria-selected="false" aria-controls="case-panel" tabindex="-1"><span class="case-number">02</span> Vehicle in the corridor</button>
+          <button id="case-tab-3" role="tab" type="button" aria-selected="false" aria-controls="case-panel" tabindex="-1"><span class="case-number">03</span> Off-path pedestrians</button>
+        </div>
+        <div class="case-panel" id="case-panel" role="tabpanel" aria-labelledby="case-tab-1">
+          <div class="case-visual">
+            <div class="case-toolbar">
+              <div class="segmented dark" role="group" aria-label="Case view">
+                <button type="button" data-case-view="cameras" aria-pressed="true">Six cameras</button>
+                <button type="button" data-case-view="trajectories" aria-pressed="false">BEV &amp; trajectories</button>
+              </div>
+              <button class="text-button" id="full-case" type="button">Full figure <span aria-hidden="true">↗</span></button>
+            </div>
+            <button class="image-button case-image" id="case-zoom" type="button" aria-label="Enlarge six camera views">
+              <img id="case-image" src="assets/images/case-1-cameras.webp" width="898" height="337" alt="Six camera views of a turn with pedestrians near the path">
+            </button>
+            <p class="case-key" id="case-key">Warm overlays indicate risk-aware relevance. Select BEV &amp; trajectories to compare the planned paths.</p>
+          </div>
+          <div class="case-narrative">
+            <p class="policy-tag" id="case-policy">Expanded · 6 candidates</p>
+            <h3 id="case-title">Turning with path-adjacent pedestrians</h3>
+            <p id="case-explanation">Uncertain pedestrian motion near the turn triggers expansion. TRACE-VLA selects a shorter, cautious branch.</p>
+            <dl class="case-stats">
+              <div><dt>ADE (m)</dt><dd id="case-ade">1.61 → 0.53</dd></div>
+              <div><dt>CoR risk</dt><dd id="case-risk">0.33</dd></div>
+              <div><dt>Caution score</dt><dd id="case-caution">0.42</dd></div>
+            </dl>
+            <details class="risk-details">
+              <summary>Grounded Chain-of-Risk</summary>
+              <dl id="case-cor">
+                <div><dt>Entity</dt><dd>Path-adjacent pedestrians</dd></div><div><dt>Time</dt><dd>Within the 3 s horizon</dd></div>
+                <div><dt>Conflict</dt><dd>Uncertain entry into turning corridor</dd></div><div><dt>Consequence</dt><dd>Reduced clearance</dd></div>
+                <div><dt>Strategy</dt><dd>Cautious</dd></div><div><dt>Severity</dt><dd>Medium</dd></div><div><dt>Risk score</dt><dd>0.33</dd></div>
+              </dl>
+            </details>
+          </div>
+        </div>
+      </div>
+      <p class="figure-note">Three static open-loop cases. ADE compares OpenDriveVLA with the selected TRACE-VLA trajectory.</p>
+    </section>
+
+    <section class="section container" id="motivation" aria-labelledby="motivation-title">
+      <div class="section-heading">
+        <p class="eyebrow">Motivation</p>
+        <h2 id="motivation-title">When Should an Autonomous Vehicle Think More?</h2>
+        <p>A visible pedestrian can require immediate braking even when the relevant evidence is clear. Occlusion can make both the evidence and the safety outcome uncertain, warranting more search.</p>
+      </div>
+      <div class="motivation-grid" role="group" aria-label="Motivating scenes from Figure 1">
+        <button type="button" data-motivation="0" aria-pressed="true"><img src="assets/images/motivation-1.webp" width="530" height="536" loading="lazy" alt="Clear hazard, high risk, low uncertainty, brake"></button>
+        <button type="button" data-motivation="1" aria-pressed="false"><img src="assets/images/motivation-2.webp" width="528" height="536" loading="lazy" alt="Occluded target, medium risk, high uncertainty, slow and expand"></button>
+        <button type="button" data-motivation="2" aria-pressed="false"><img src="assets/images/motivation-3.webp" width="530" height="536" loading="lazy" alt="Clear road, low risk, low uncertainty, proceed"></button>
+      </div>
+      <div class="motivation-caption"><span>Figure 1 · Risk and uncertainty across three representative scenes</span><button class="text-button" type="button" data-zoom="assets/images/figure-1.webp" data-caption="Figure 1 · Risk and uncertainty" data-alt="Clear hazard: brake. Occluded target: slow and expand. Clear road: proceed.">Full figure ↗</button></div>
+      <p class="motivation-copy" id="motivation-copy" aria-live="polite">A clearly visible pedestrian is directly in the ego corridor. The conflict is high-risk and the evidence supports braking.</p>
+      <dl class="concepts">
+        <div><dt>Grounding ambiguity</dt><dd>How uncertain is the assignment of scene, agent, or map evidence to a waypoint?</dd></div>
+        <div><dt>Action-safety uncertainty</dt><dd>How much evidence supports a safe or unsafe outcome at that waypoint?</dd></div>
+        <div><dt>Trajectory risk</dt><dd>How consequential are the predicted interactions along the candidate path?</dd></div>
+      </dl>
+    </section>
+
+    <div class="section-band">
+      <section class="section container" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2 id="method-title">From waypoint evidence to trajectory selection</h2>
+          <p>One scene encoding serves the nominal pass and any expansion. Grounded waypoint features connect reasoning, uncertainty estimation, and motion decoding.</p>
+        </div>
+        <figure class="method-figure">
+          <button class="image-button" data-zoom="assets/images/figure-2.webp" data-caption="Figure 2 · TRACE-VLA architecture" type="button" aria-label="Enlarge the TRACE-VLA architecture">
+            <img src="assets/images/figure-2.webp" width="2800" height="1334" loading="lazy" alt="TRACE-VLA architecture from multi-view observations and structured tokens through TIG, grounded risk reasoning, and uncertainty-guided planning">
+          </button>
+          <figcaption><span>Figure 2 · TRACE-VLA architecture</span><span>Click to enlarge ↗</span></figcaption>
+        </figure>
+        <ol class="method-flow">
+          <li><span>TIG</span><h3>Trajectory-Indexed Grounding</h3><p>For every candidate and future waypoint, TIG retrieves a sparse set of scene, agent, and map tokens. The decoded trajectory and risk reasoning share these grounded features.</p></li>
+          <li><span>GERR</span><h3>Grounded Evidential Risk Reasoning</h3><p>The Grounded Chain-of-Risk describes waypoint-conditioned conflicts. Assignment ambiguity and evidential safe/unsafe strength quantify two sources of uncertainty.</p></li>
+          <li><span>UGTP</span><h3>Uncertainty-Guided Trajectory Planning</h3><p>High uncertainty can trigger one wider pass. Feasibility and risk-aware ranking select a plan or abstain. Post-hoc calibration provides an unsafe probability and a coverage-controlled trajectory set.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="section-band">
+      <section class="section container" id="comparison" aria-labelledby="comparison-title">
+        <div class="section-heading">
+          <p class="eyebrow">Six-camera analysis</p>
+          <h2 id="comparison-title">Attention vs. uncertainty</h2>
+          <p>Decoder self-attention aggregates broad visual context. The uncertainty projection emphasizes the selected route and interactions that affect its reliability.</p>
+        </div>
+        <div class="compare-toolbar">
+          <div class="segmented" role="group" aria-label="Camera overlay">
+            <button type="button" data-overlay="difference" aria-pressed="true">Difference</button>
+            <button type="button" data-overlay="attention" aria-pressed="false">Attention</button>
+            <button type="button" data-overlay="uncertainty" aria-pressed="false">Uncertainty</button>
+            <button type="button" data-overlay="compare" aria-pressed="false">Compare</button>
+          </div>
+          <button class="text-button" id="overlay-zoom" type="button">Enlarge overlay ↗</button>
+        </div>
+        <figure class="compare-figure">
+          <div class="overlay-stage" id="overlay-stage">
+            <img id="overlay-image" src="assets/images/figure-4.webp" width="1500" height="625" loading="lazy" alt="Figure 4 signed difference in six cameras. Blue indicates stronger attention and vermilion stronger uncertainty.">
+            <div class="split-overlay" id="split-overlay" hidden>
+              <img data-src="assets/images/uncertainty.webp" width="1920" height="720" alt="Uncertainty projection across six cameras">
+              <img data-src="assets/images/attention.webp" width="1920" height="720" alt="Aligned decoder attention across six cameras">
+              <span class="split-line" aria-hidden="true"></span>
+              <span class="split-caption left">Attention</span><span class="split-caption right">Uncertainty</span>
+            </div>
+          </div>
+          <div id="split-controls" class="split-controls" hidden>
+            <label for="overlay-split">Attention reveal</label>
+            <input id="overlay-split" type="range" min="0" max="100" value="50" aria-valuetext="50 percent attention">
+            <output id="split-output" for="overlay-split">50%</output>
+          </div>
+          <figcaption id="overlay-caption">Figure 4 · Case 01. Blue indicates stronger attention, vermilion indicates stronger uncertainty, and transparent regions indicate weak or similar responses.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="section container results" id="results" aria-labelledby="results-title">
+      <div class="section-heading">
+        <p class="eyebrow">Quantitative results</p>
+        <h2 id="results-title">Open-loop planning on nuScenes</h2>
+        <p>Three-second ego trajectories evaluated under ST-P3 and UniAD. L2 measures displacement from the recorded trajectory in meters. Collision is the open-loop metric under each protocol.</p>
+      </div>
+      <div class="results-summary">
+        <div><span>ST-P3 average L2</span><strong>0.28 <small>m</small></strong><span>OpenDriveVLA-3B · 0.33 m</span></div>
+        <div><span>UniAD average L2</span><strong>0.53 <small>m</small></strong><span>OpenDriveVLA-3B · 0.67 m</span></div>
+        <div><span>Extreme-risk ST-P3 L2</span><strong>0.42 <small>m</small></strong><span>OpenDriveVLA-3B · 0.73 m · n = 301</span></div>
+      </div>
+      <div class="result-tabs" role="tablist" aria-label="Quantitative results">
+        <button type="button" role="tab" id="result-stp3" aria-selected="true" aria-controls="table-stp3">ST-P3</button>
+        <button type="button" role="tab" id="result-uniad" aria-selected="false" aria-controls="table-uniad" tabindex="-1">UniAD</button>
+        <button type="button" role="tab" id="result-risk" aria-selected="false" aria-controls="table-risk" tabindex="-1">Risk strata</button>
+        <button type="button" role="tab" id="result-compute" aria-selected="false" aria-controls="table-compute" tabindex="-1">Adaptive compute</button>
+        <button type="button" role="tab" id="result-ablation" aria-selected="false" aria-controls="table-ablation" tabindex="-1">Ablations</button>
+      </div>
+      <div class="result-panel" id="table-stp3" role="tabpanel" aria-labelledby="result-stp3">
+<div class="table-wrap benchmark" role="region" tabindex="0" aria-label="ST-P3 · Primary comparison"><table><caption>ST-P3 · Primary comparison</caption><thead><tr><th scope="colgroup" colspan="1"></th><th scope="colgroup" colspan="4">L2 (m) ↓</th><th scope="colgroup" colspan="4">Collision (%) ↓</th><th scope="colgroup" colspan="1"></th></tr><tr><th scope="col">Method</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">Input</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">OpenDriveVLA-3B</th><td>0.14</td><td>0.30</td><td>0.55</td><td>0.33</td><td>0.02</td><td>0.07</td><td>0.22</td><td>0.10</td><td>Visual</td></tr>
+<tr class="highlight"><th scope="row">TRACE-VLA-0.5B</th><td>0.13</td><td>0.26</td><td>0.45</td><td>0.28</td><td>0.02</td><td>0.05</td><td>0.13</td><td>0.06</td><td>Visual</td></tr>
+</tbody></table></div><details class="table-disclosure"><summary>Show the full benchmark table</summary><div class="table-wrap benchmark" role="region" tabindex="0" aria-label="ST-P3 · All Table 1 methods"><table><caption>ST-P3 · All Table 1 methods</caption><thead><tr><th scope="colgroup" colspan="1"></th><th scope="colgroup" colspan="4">L2 (m) ↓</th><th scope="colgroup" colspan="4">Collision (%) ↓</th><th scope="colgroup" colspan="1"></th></tr><tr><th scope="col">Method</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">Input</th></tr></thead><tbody>
+<tr class="table-group"><th colspan="10" scope="rowgroup">Traditional</th></tr>
+<tr><th scope="row">ST-P3</th><td>1.33</td><td>2.11</td><td>2.90</td><td>2.11</td><td>0.23</td><td>0.62</td><td>1.27</td><td>0.71</td><td>Visual</td></tr>
+<tr><th scope="row">VAD</th><td>0.17</td><td>0.34</td><td>0.60</td><td>0.37</td><td>0.07</td><td>0.10</td><td>0.24</td><td>0.14</td><td>Visual</td></tr>
+<tr><th scope="row">Ego-MLP</th><td>0.46</td><td>0.76</td><td>1.12</td><td>0.78</td><td>0.21</td><td>0.35</td><td>0.58</td><td>0.38</td><td>Ego</td></tr>
+<tr><th scope="row">UniAD</th><td>0.44</td><td>0.67</td><td>0.96</td><td>0.69</td><td>0.04</td><td>0.08</td><td>0.23</td><td>0.12</td><td>Visual</td></tr>
+<tr><th scope="row">InsightDrive</th><td>0.23</td><td>0.41</td><td>0.68</td><td>0.44</td><td>0.09</td><td>0.10</td><td>0.27</td><td>0.15</td><td>Visual</td></tr>
+<tr><th scope="row">FF</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>LiDAR</td></tr>
+<tr><th scope="row">EO</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>LiDAR</td></tr>
+<tr class="table-group"><th colspan="10" scope="rowgroup">LLM/VLA-based</th></tr>
+<tr><th scope="row">GPVL</th><td>0.21</td><td>0.39</td><td>0.69</td><td>0.43</td><td>0.07</td><td>0.09</td><td>0.27</td><td>0.14</td><td>Textual</td></tr>
+<tr><th scope="row">DriveVLM</th><td>0.18</td><td>0.34</td><td>0.68</td><td>0.40</td><td>0.10</td><td>0.22</td><td>0.45</td><td>0.27</td><td>Visual</td></tr>
+<tr><th scope="row">GPT-Driver</th><td>0.20</td><td>0.40</td><td>0.70</td><td>0.44</td><td>0.04</td><td>0.12</td><td>0.36</td><td>0.17</td><td>Textual</td></tr>
+<tr><th scope="row">RDA-Driver</th><td>0.17</td><td>0.37</td><td>0.69</td><td>0.40</td><td>0.01</td><td>0.05</td><td>0.26</td><td>0.10</td><td>Visual</td></tr>
+<tr><th scope="row">OmniDrive</th><td>0.14</td><td>0.29</td><td>0.55</td><td>0.33</td><td>0.00</td><td>0.13</td><td>0.78</td><td>0.30</td><td>Visual</td></tr>
+<tr><th scope="row">EMMA</th><td>0.14</td><td>0.29</td><td>0.54</td><td>0.32</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">OpenEMMA</th><td>1.45</td><td>3.21</td><td>3.76</td><td>2.81</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">DME-Driver</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr class="baseline"><th scope="row">OpenDriveVLA-3B</th><td>0.14</td><td>0.30</td><td>0.55</td><td>0.33</td><td>0.02</td><td>0.07</td><td>0.22</td><td>0.10</td><td>Visual</td></tr>
+<tr class="highlight"><th scope="row">TRACE-VLA-0.5B</th><td>0.13</td><td>0.26</td><td>0.45</td><td>0.28</td><td>0.02</td><td>0.05</td><td>0.13</td><td>0.06</td><td>Visual</td></tr>
+</tbody></table></div></details><p class="table-note">Paper Table 1 · Three-second open-loop protocol. A dash marks an unreported metric.</p>
+</div>
+<div class="result-panel" id="table-uniad" role="tabpanel" aria-labelledby="result-uniad" hidden>
+<div class="table-wrap benchmark" role="region" tabindex="0" aria-label="UniAD · Primary comparison"><table><caption>UniAD · Primary comparison</caption><thead><tr><th scope="colgroup" colspan="1"></th><th scope="colgroup" colspan="4">L2 (m) ↓</th><th scope="colgroup" colspan="4">Collision (%) ↓</th><th scope="colgroup" colspan="1"></th></tr><tr><th scope="col">Method</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">Input</th></tr></thead><tbody>
+<tr class="baseline"><th scope="row">OpenDriveVLA-3B</th><td>0.19</td><td>0.58</td><td>1.24</td><td>0.67</td><td>0.02</td><td>0.18</td><td>0.70</td><td>0.30</td><td>Visual</td></tr>
+<tr class="highlight"><th scope="row">TRACE-VLA-0.5B</th><td>0.17</td><td>0.46</td><td>0.96</td><td>0.53</td><td>0.02</td><td>0.15</td><td>0.56</td><td>0.24</td><td>Visual</td></tr>
+</tbody></table></div><details class="table-disclosure"><summary>Show the full benchmark table</summary><div class="table-wrap benchmark" role="region" tabindex="0" aria-label="UniAD · All Table 1 methods"><table><caption>UniAD · All Table 1 methods</caption><thead><tr><th scope="colgroup" colspan="1"></th><th scope="colgroup" colspan="4">L2 (m) ↓</th><th scope="colgroup" colspan="4">Collision (%) ↓</th><th scope="colgroup" colspan="1"></th></tr><tr><th scope="col">Method</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">1 s</th><th scope="col">2 s</th><th scope="col">3 s</th><th scope="col">Avg.</th><th scope="col">Input</th></tr></thead><tbody>
+<tr class="table-group"><th colspan="10" scope="rowgroup">Traditional</th></tr>
+<tr><th scope="row">ST-P3</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">VAD</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">Ego-MLP</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Ego</td></tr>
+<tr><th scope="row">UniAD</th><td>0.48</td><td>0.96</td><td>1.65</td><td>1.03</td><td>0.05</td><td>0.17</td><td>0.71</td><td>0.31</td><td>Visual</td></tr>
+<tr><th scope="row">InsightDrive</th><td>0.30</td><td>0.72</td><td>1.41</td><td>0.81</td><td>0.08</td><td>0.15</td><td>0.84</td><td>0.36</td><td>Visual</td></tr>
+<tr><th scope="row">FF</th><td>0.55</td><td>1.20</td><td>2.54</td><td>1.43</td><td>0.06</td><td>0.17</td><td>1.07</td><td>0.43</td><td>LiDAR</td></tr>
+<tr><th scope="row">EO</th><td>0.67</td><td>1.36</td><td>2.78</td><td>1.60</td><td>0.04</td><td>0.09</td><td>0.88</td><td>0.33</td><td>LiDAR</td></tr>
+<tr class="table-group"><th colspan="10" scope="rowgroup">LLM/VLA-based</th></tr>
+<tr><th scope="row">GPVL</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Textual</td></tr>
+<tr><th scope="row">DriveVLM</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">GPT-Driver</th><td>0.27</td><td>0.74</td><td>1.52</td><td>0.84</td><td>0.07</td><td>0.15</td><td>1.10</td><td>0.44</td><td>Textual</td></tr>
+<tr><th scope="row">RDA-Driver</th><td>0.23</td><td>0.73</td><td>1.54</td><td>0.80</td><td>0.00</td><td>0.13</td><td>0.83</td><td>0.32</td><td>Visual</td></tr>
+<tr><th scope="row">OmniDrive</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">EMMA</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">OpenEMMA</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Visual</td></tr>
+<tr><th scope="row">DME-Driver</th><td>0.45</td><td>0.91</td><td>1.58</td><td>0.98</td><td>0.05</td><td>0.28</td><td>0.55</td><td>0.29</td><td>Visual</td></tr>
+<tr class="baseline"><th scope="row">OpenDriveVLA-3B</th><td>0.19</td><td>0.58</td><td>1.24</td><td>0.67</td><td>0.02</td><td>0.18</td><td>0.70</td><td>0.30</td><td>Visual</td></tr>
+<tr class="highlight"><th scope="row">TRACE-VLA-0.5B</th><td>0.17</td><td>0.46</td><td>0.96</td><td>0.53</td><td>0.02</td><td>0.15</td><td>0.56</td><td>0.24</td><td>Visual</td></tr>
+</tbody></table></div></details><p class="table-note">Paper Table 1 · Three-second open-loop protocol. A dash marks an unreported metric.</p>
+</div>
+<div class="result-panel" id="table-risk" role="tabpanel" aria-labelledby="result-risk" hidden>
+<div class="table-wrap " role="region" tabindex="0" aria-label="ST-P3 · Grouped by predicted CoR risk"><table><caption>ST-P3 · Grouped by predicted CoR risk</caption><thead><tr><th scope="colgroup" colspan="2"></th><th scope="colgroup" colspan="2">L2 (m) ↓</th><th scope="colgroup" colspan="2">Collision (%) ↓</th></tr><tr><th scope="col">Risk percentile</th><th scope="col">Samples</th><th scope="col">3B</th><th scope="col">0.5B</th><th scope="col">3B</th><th scope="col">0.5B</th></tr></thead><tbody>
+<tr><th scope="row">Low (0–50%)</th><td>3,010</td><td>0.23</td><td>0.22</td><td>0.04</td><td>0.03</td></tr>
+<tr><th scope="row">Medium (50–80%)</th><td>1,805</td><td>0.34</td><td>0.30</td><td>0.11</td><td>0.07</td></tr>
+<tr><th scope="row">High (80–95%)</th><td>903</td><td>0.50</td><td>0.39</td><td>0.21</td><td>0.11</td></tr>
+<tr class="highlight"><th scope="row">Extreme (95–100%)</th><td>301</td><td>0.73</td><td>0.42</td><td>0.35</td><td>0.14</td></tr>
+<tr><th scope="row">Overall</th><td>6,019</td><td>0.33</td><td>0.28</td><td>0.10</td><td>0.06</td></tr>
+</tbody></table></div><p class="table-note">Paper Table 4 · 6,019 samples. 3B denotes OpenDriveVLA-3B and 0.5B denotes TRACE-VLA-0.5B. L2 averages the 1, 2, and 3 s horizons. Overall is sample-weighted.</p>
+</div>
+<div class="result-panel" id="table-compute" role="tabpanel" aria-labelledby="result-compute" hidden>
+<div class="table-wrap wide-table" role="region" tabindex="0" aria-label="Supplement · Batch-one timing on one RTX 5090"><table><caption>Supplement · Batch-one timing on one RTX 5090</caption><thead><tr><th scope="col">Policy</th><th scope="col">Candidates / support</th><th scope="col">Mean (ms)</th><th scope="col">P50 (ms)</th><th scope="col">P95 (ms)</th><th scope="col">FPS</th><th scope="col">Allocated (GiB)</th><th scope="col">Reserved (GiB)</th></tr></thead><tbody>
+<tr><th scope="row">Nominal only</th><td>1/4</td><td>1610</td><td>1570</td><td>1900</td><td>0.621</td><td>9.50</td><td>24.65</td></tr>
+<tr><th scope="row">Small expansion</th><td>1→2/4→6</td><td>2400</td><td>1620</td><td>4300</td><td>0.417</td><td>9.50</td><td>24.65</td></tr>
+<tr class="highlight"><th scope="row">Default expansion</th><td>1→6/4→8</td><td>3600</td><td>1650</td><td>8700</td><td>0.278</td><td>9.51</td><td>24.71</td></tr>
+<tr><th scope="row">Fixed wide</th><td>6/8</td><td>7200</td><td>7180</td><td>7600</td><td>0.139</td><td>9.51</td><td>24.71</td></tr>
+</tbody></table></div><p class="table-note">Default expansion triggers in 34.6% of samples. The policy averages 2.73 final candidates and 3.08 decoded branches. Mean latency is 3,600 ms with adaptive expansion and 7,200 ms with fixed-wide decoding.</p><details class="table-disclosure"><summary>Show candidate-budget comparisons</summary><div class="table-wrap wide-table" role="region" tabindex="0" aria-label="Supplement · Candidate-budget comparison"><table><caption>Supplement · Candidate-budget comparison</caption><thead><tr><th scope="colgroup" colspan="5"></th><th scope="colgroup" colspan="2">ST-P3</th><th scope="colgroup" colspan="2">UniAD</th></tr><tr><th scope="col">Policy</th><th scope="col">Budget</th><th scope="col">Expansion (%)</th><th scope="col">Final candidates</th><th scope="col">Decoded branches</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th></tr></thead><tbody>
+<tr><th scope="row">OpenDriveVLA, nominal</th><td>1</td><td>0.0</td><td>1.00</td><td>1.00</td><td>0.33</td><td>0.10</td><td>0.67</td><td>0.30</td></tr>
+<tr><th scope="row">+ sampling-only</th><td>6 fixed</td><td>0.0</td><td>6.00</td><td>6.00</td><td>0.31</td><td>0.09</td><td>0.62</td><td>0.28</td></tr>
+<tr><th scope="row">+ geometric reranking</th><td>6 fixed</td><td>0.0</td><td>6.00</td><td>6.00</td><td>0.30</td><td>0.08</td><td>0.59</td><td>0.27</td></tr>
+<tr><th scope="row">TRACE-VLA, likelihood only</th><td>6 fixed</td><td>0.0</td><td>6.00</td><td>6.00</td><td>0.30</td><td>0.09</td><td>0.58</td><td>0.27</td></tr>
+<tr><th scope="row">TRACE-VLA, risk only</th><td>6 fixed</td><td>0.0</td><td>6.00</td><td>6.00</td><td>0.30</td><td>0.08</td><td>0.57</td><td>0.26</td></tr>
+<tr><th scope="row">TRACE-VLA, uncertainty only</th><td>1→6</td><td>34.6</td><td>2.73</td><td>3.08</td><td>0.30</td><td>0.08</td><td>0.56</td><td>0.26</td></tr>
+<tr class="highlight"><th scope="row">TRACE-VLA, full adaptive</th><td>1→6</td><td>34.6</td><td>2.73</td><td>3.08</td><td>0.28</td><td>0.06</td><td>0.53</td><td>0.24</td></tr>
+</tbody></table></div></details>
+</div>
+<div class="result-panel" id="table-ablation" role="tabpanel" aria-labelledby="result-ablation" hidden>
+<div class="table-wrap wide-table" role="region" tabindex="0" aria-label="Paper Table 2 · Component ablation"><table><caption>Paper Table 2 · Component ablation</caption><thead><tr><th scope="colgroup" colspan="1"></th><th scope="colgroup" colspan="2">ST-P3</th><th scope="colgroup" colspan="2">UniAD</th><th scope="colgroup" colspan="3">Reliability</th></tr><tr><th scope="col">Setting</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th><th scope="col">ECE ↓</th><th scope="col">AUROC ↑</th><th scope="col">Cov.</th></tr></thead><tbody>
+<tr><th scope="row">Base</th><td>0.33</td><td>0.10</td><td>0.67</td><td>0.30</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">+TIG</th><td>0.29</td><td>0.08</td><td>0.55</td><td>0.26</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">+CoR</th><td>0.29</td><td>0.07</td><td>0.55</td><td>0.25</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><th scope="row">+Evid.</th><td>0.29</td><td>0.07</td><td>0.54</td><td>0.25</td><td>0.53</td><td>0.62</td><td>—</td></tr>
+<tr><th scope="row">+Score Cal.</th><td>0.29</td><td>0.07</td><td>0.54</td><td>0.25</td><td>0.31</td><td>0.62</td><td>—</td></tr>
+<tr><th scope="row">+Conf. Pred.</th><td>0.29</td><td>0.07</td><td>0.54</td><td>0.25</td><td>0.31</td><td>0.62</td><td>0.95</td></tr>
+<tr><th scope="row">w/o TIG</th><td>0.31</td><td>0.08</td><td>0.60</td><td>0.27</td><td>0.32</td><td>0.63</td><td>0.93</td></tr>
+<tr class="highlight"><th scope="row">Full model</th><td>0.28</td><td>0.06</td><td>0.53</td><td>0.24</td><td>0.25</td><td>0.72</td><td>0.95</td></tr>
+</tbody></table></div><p class="table-note">Rows through +Conf. Pred. are cumulative. The last two rows compare UGTP without TIG and the full model. Cov. is empirical coverage on non-abstained samples.</p><details class="table-disclosure"><summary>Show TIG structural ablation</summary><div class="table-wrap wide-table" role="region" tabindex="0" aria-label="Paper Table 3 · TIG structure under matched K = T = 6"><table><caption>Paper Table 3 · TIG structure under matched K = T = 6</caption><thead><tr><th scope="colgroup" colspan="2"></th><th scope="colgroup" colspan="2">ST-P3</th><th scope="colgroup" colspan="2">UniAD</th></tr><tr><th scope="col">Variant</th><th scope="col">Design bits</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th><th scope="col">L2 (m)</th><th scope="col">Col. (%)</th></tr></thead><tbody>
+<tr><th scope="row">Base</th><td>No / No / No / No</td><td>0.33</td><td>0.10</td><td>0.67</td><td>0.30</td></tr>
+<tr><th scope="row">A1: Query-Only</th><td>No / Yes / No / Yes</td><td>0.32</td><td>0.10</td><td>0.63</td><td>0.29</td></tr>
+<tr><th scope="row">A2: Global</th><td>Yes / No / Yes / Yes</td><td>0.31</td><td>0.09</td><td>0.60</td><td>0.28</td></tr>
+<tr><th scope="row">A3: No-XY</th><td>Yes / Yes / No / Yes</td><td>0.30</td><td>0.09</td><td>0.58</td><td>0.27</td></tr>
+<tr class="highlight"><th scope="row">Full TIG</th><td>Yes / Yes / Yes / Yes</td><td>0.29</td><td>0.08</td><td>0.55</td><td>0.26</td></tr>
+</tbody></table></div><p class="table-note">Design bits, in order: assignment, time indexing, tracked-agent XY, and candidate-by-time queries. Candidate reranking is disabled.</p></details>
+</div>
+    </section>
+
+    <div class="section-band">
+      <section class="section container citation" id="citation" aria-labelledby="citation-title">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2 id="citation-title">Cite TRACE-VLA</h2>
+        </div>
+        <div class="citation-box">
+          <div><span>BibTeX</span><button class="button small" id="copy-bibtex" type="button">Copy BibTeX</button></div>
+          <pre id="bibtex" tabindex="0">@inproceedings{zhao2027tracevla,
+  title     = {{TRACE-VLA}: Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning},
+  author    = {Zhao, Zhiguo and Chen, Kun and Hu, Xiaoxi and Zhao, Cairong and Zhao, Cong and Ji, Yuxiong},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</pre>
+          <p class="sr-only" id="copy-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="container footer">
+    <div><a class="brand" href="#top"><img src="assets/icons/trace.svg" width="27" height="27" alt=""> TRACE-VLA</a><p>AAAI Conference on Artificial Intelligence · 2027</p></div>
+    <div class="footer-links">
+      <a href="https://zhiguozhao.github.io/en/">Zhiguo Zhao</a>
+      <a href="mailto:2410805@tongji.edu.cn">Contact</a>
+      <a href="https://github.com/ZhiguoZhao/TRACE-VLA">GitHub</a>
+    </div>
+    <p class="credits">Driving examples adapt <a href="https://www.nuscenes.org/">nuScenes</a> imagery (<a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.html">Caesar et al., CVPR 2020</a>) with crops, trajectory annotations, and overlays. The nuScenes-derived imagery is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Page design references <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, <a href="https://nerfies.github.io/">Nerfies</a>, and <a href="https://opendrivelab.com/DriveLM/">DriveLM</a>.</p>
+  </footer>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title">Research figure</h2>
+      <div><button class="button small" id="lightbox-zoom" type="button" aria-pressed="false">Zoom in</button><button class="button small" id="close-lightbox" type="button">Close <span aria-hidden="true">×</span></button></div>
+    </div>
+    <div class="lightbox-scroll" id="lightbox-scroll" tabindex="0" aria-label="Figure viewport"><img id="lightbox-image" alt=""></div>
+  </dialog>
+</body>
+</html>
