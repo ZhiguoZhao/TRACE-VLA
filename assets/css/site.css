@@ -181,6 +181,10 @@ tbody tr.table-group { background: #f2f5fa; font-size: .75rem; }
 .citation-box > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; font-weight: 720; color: var(--ink); padding: 8px 13px; background: #eaf1fb; border-bottom: 1px solid #dae5f5; }
 pre { margin: 0; padding: 14px; font: .86rem/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 .footer { padding-block: 26px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 13px; }
+.visitor-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-bottom: 14px; color: var(--muted); }
+.visitor-stats iframe { flex: 0 0 216px; border: 0; }
+.visitor-stats h2 { margin: 0 0 6px; font-size: 1rem; letter-spacing: 0; }
+.visitor-stats p { max-width: 45ch; margin: 8px 0 0; }
 .footer p, .footer a:not(.brand) { font-size: .79rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 .credits { grid-column: 1 / -1; color: var(--muted); }
