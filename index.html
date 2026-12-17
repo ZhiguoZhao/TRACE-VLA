@@ -27,6 +27,8 @@
   <link rel="icon" href="assets/icons/trace.svg?v=2" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="https://zhiguozhao.github.io/assets/daily-visitors.css">
+  <script type="module" src="https://zhiguozhao.github.io/assets/daily-visitors.js"></script>
   <script src="assets/js/site.js?v=2" type="module"></script>
   <title>TRACE-VLA · AAAI 2027</title>
 </head>
@@ -333,9 +335,14 @@
     <section class="visitor-stats" aria-labelledby="visitor-stats-title">
       <iframe src="assets/visitor-globe.html" title="TRACE-VLA visitor globe" width="216" height="228"
         sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="strict-origin"></iframe>
-      <div>
-        <h2 id="visitor-stats-title">Visitor globe</h2>
-        <a href="https://mapmyvisitors.com/web/1ca3x#morris-change" referrerpolicy="no-referrer">Traffic history</a>
+      <div class="visitor-data" data-daily-visitors="trace-vla">
+        <div class="visitor-header">
+          <h2 id="visitor-stats-title">Visitors today</h2>
+          <strong class="visitor-total" aria-live="polite">…</strong>
+          <a href="https://mapmyvisitors.com/web/1ca3x#morris-change" referrerpolicy="no-referrer">Traffic history</a>
+        </div>
+        <div class="visitor-week"></div>
+        <p>Last 7 days · One visit per browser per day (UTC+8) · <a href="https://v2.jasoncameron.dev/abacus/" referrerpolicy="no-referrer">Abacus</a></p>
         <p>MapMyVisitors uses IP addresses to estimate visitor locations. <a href="https://mapmyvisitors.com/b/policy" referrerpolicy="no-referrer">Privacy details</a></p>
       </div>
     </section>
