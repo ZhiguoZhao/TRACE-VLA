@@ -115,7 +115,7 @@
           </div>
         </div>
       </div>
-      <p class="figure-note">Three static open-loop cases. ADE compares OpenDriveVLA with the selected TRACE-VLA trajectory.</p>
+      <p class="figure-note">Three static open-loop cases. ADE compares OpenDriveVLA with the selected TRACE-VLA trajectory. <a href="#scene-replay">Watch the six-camera replay ↓</a></p>
     </section>
 
     <section class="section container" id="motivation" aria-labelledby="motivation-title">
@@ -192,6 +192,19 @@
           </div>
           <figcaption id="overlay-caption">Figure 4 · Case 01. Blue indicates stronger attention, vermilion indicates stronger uncertainty, and transparent regions indicate weak or similar responses.</figcaption>
         </figure>
+        <div class="motion-demo" id="scene-replay">
+          <div class="motion-demo-heading">
+            <h3>Six-camera replay</h3>
+            <p>nuScenes scene-0330 · 39 keyframes · 2 Hz playback</p>
+          </div>
+          <video width="1920" height="852" controls playsinline preload="none"
+            poster="assets/images/scene-0330-poster.webp"
+            aria-label="Attention and uncertainty across 39 keyframes of nuScenes scene-0330">
+            <source src="assets/videos/scene-0330.mp4" type="video/mp4">
+            <a href="assets/videos/scene-0330.mp4">Open the six-camera replay</a>
+          </video>
+          <p class="motion-demo-note">The second keyframe corresponds to the sample shown in Figure 4. The replay recomputes decoder self-attention using the Figure 4 checkpoint and uses the corresponding cached plan, CoR risk, and fused uncertainty for each keyframe. Overlay colors compare spatial responses within each keyframe.</p>
+        </div>
       </section>
     </div>
 

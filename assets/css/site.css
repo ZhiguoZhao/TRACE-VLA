@@ -133,6 +133,12 @@ figcaption { color: var(--muted); font-size: .82rem; padding: 10px 15px; border-
 .risk-details dt { color: #aec8e9; }
 
 .compare-toolbar { margin-bottom: 12px; }
+.motion-demo { margin-top: 18px; scroll-margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; background: white; overflow: clip; }
+.motion-demo-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 13px 15px; }
+.motion-demo-heading p { color: var(--muted); font-size: .81rem; }
+.motion-demo video { width: 100%; aspect-ratio: 1920 / 852; background: var(--dark); }
+.motion-demo-note { color: var(--muted); font-size: .83rem; padding: 11px 15px; }
+
 .overlay-stage { position: relative; }
 .overlay-stage > img { width: 100%; }
 .split-overlay { position: relative; --split: 50%; display: grid; overflow: clip; }
