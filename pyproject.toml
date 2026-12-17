@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trace-vla-core"
+version = "0.1.0"
+description = "Core modules for trajectory-indexed grounding and reliable VLA planning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "numpy>=1.24",
+  "torch>=2.1"
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["tracevla*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

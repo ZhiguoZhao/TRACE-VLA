@@ -1,0 +1,6 @@
+TRACE-VLA core release
+
+This distribution contains code adapted from the Apache-2.0-licensed
+OpenDriveVLA project (https://github.com/DriveVLA/OpenDriveVLA). The extracted
+files were renamed, reduced to the paper-facing interfaces, and updated to the
+TRACE-VLA terminology and reported configuration.
