@@ -25,57 +25,115 @@
   <meta name="citation_conference_title" content="AAAI Conference on Artificial Intelligence">
   <meta name="citation_pdf_url" content="https://zhiguozhao.github.io/files/TRACE-VLA.pdf">
   <link rel="canonical" href="https://zhiguozhao.github.io/TRACE-VLA/">
-  <link rel="icon" href="assets/icons/trace.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
-  <script src="assets/js/site.js" type="module"></script>
+  <link rel="icon" href="assets/icons/trace.svg?v=2" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <script src="assets/js/site.js?v=2" type="module"></script>
   <title>TRACE-VLA · AAAI 2027</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top"><img src="assets/icons/trace.svg" width="29" height="29" alt=""> TRACE-VLA</a>
-      <nav aria-label="Page sections">
-        <a href="#method">Method</a>
-        <a href="#demo">Demo</a>
-        <a href="#results">Results</a>
-        <a href="#citation">Citation</a>
+      <a class="venue" href="#top" aria-label="AAAI 2027, back to top">AAAI <span>2027</span></a>
+      <nav aria-label="Project sections">
+        <a href="#comparison" aria-current="location">Compare</a>
+        <a href="#scene-replay">Replay</a>
+        <a href="#demo">Cases</a>
+        <a href="#method">Framework</a>
       </nav>
+      <div class="resources">
+        <a href="https://zhiguozhao.github.io/files/TRACE-VLA.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1ZM13 2v6h6M9 12h6m-6 4h5"/></svg> Paper</a>
+        <a href="https://github.com/ZhiguoZhao/TRACE-VLA"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</a>
+        <a href="#citation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7v7c0 3-2 5-5 6l-1-2c2-1 3-2 3-4H3zm11 0h7v7c0 3-2 5-5 6l-1-2c2-1 3-2 3-4h-4z"/></svg> BibTeX</a>
+      </div>
     </div>
   </header>
   <main id="main">
-    <section class="hero container" aria-labelledby="project-name">
-      <p class="venue"><span></span> AAAI 2027</p>
-      <h1 id="project-name">TRACE<span>-</span>VLA</h1>
-      <p class="paper-title">Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning</p>
-      <ul class="authors" aria-label="Authors">
-        <li><a href="https://zhiguozhao.github.io/en/">Zhiguo Zhao</a><sup>1</sup></li>
-        <li>Kun Chen<sup>1</sup></li>
-        <li>Xiaoxi Hu<sup>2</sup></li>
-        <li>Cairong Zhao<sup>3</sup></li>
-        <li><a href="https://zhaocong828.github.io/cn/">Cong Zhao</a><sup>1*</sup></li>
-        <li>Yuxiong Ji<sup>1*</sup></li>
-      </ul>
-      <div class="affiliations">
-        <p><sup>1</sup> The Key Laboratory of Road and Traffic Engineering, Ministry of Education, Tongji University, Shanghai 201804, China</p>
-        <p><sup>2</sup> State Key Laboratory of Intelligent Green Vehicle and Mobility, School of Vehicle and Mobility, Tsinghua University, Beijing, China</p>
-        <p><sup>3</sup> School of Computer Science and Technology, Tongji University, Shanghai, China <span class="correspondence">* Corresponding authors</span></p>
+    <section class="hero" aria-labelledby="project-name">
+      <div class="container">
+        <h1 id="project-name"><img src="assets/icons/trace.svg?v=2" width="82" height="75" alt=""><span>TRACE<span>-VLA</span></span></h1>
+        <p class="paper-title">Trajectory-Indexed Grounding and Evidential Reasoning for Vision-Language-Action Planning</p>
+        <ul class="authors" aria-label="Authors">
+          <li><a href="https://zhiguozhao.github.io/en/">Zhiguo Zhao</a><sup>1</sup></li>
+          <li>Kun Chen<sup>1</sup></li>
+          <li>Xiaoxi Hu<sup>2</sup></li>
+          <li>Cairong Zhao<sup>3</sup></li>
+          <li><a href="https://zhaocong828.github.io/cn/">Cong Zhao</a><sup>1*</sup></li>
+          <li>Yuxiong Ji<sup>1*</sup></li>
+        </ul>
+        <details class="institutions">
+          <summary><span><sup>1,3</sup> Tongji University</span><span><sup>2</sup> Tsinghua University</span><span class="correspondence">* Corresponding authors</span></summary>
+          <div class="affiliations">
+            <p><sup>1</sup> The Key Laboratory of Road and Traffic Engineering, Ministry of Education, Tongji University, Shanghai 201804, China</p>
+            <p><sup>2</sup> State Key Laboratory of Intelligent Green Vehicle and Mobility, School of Vehicle and Mobility, Tsinghua University, Beijing, China</p>
+            <p><sup>3</sup> School of Computer Science and Technology, Tongji University, Shanghai, China</p>
+          </div>
+        </details>
       </div>
-      <div class="actions">
-        <a class="button primary" href="https://zhiguozhao.github.io/files/TRACE-VLA.pdf">Paper <span aria-hidden="true">↗</span></a>
-        <a class="button" href="https://github.com/ZhiguoZhao/TRACE-VLA">Code <span aria-hidden="true">↗</span></a>
-        <a class="button" href="#demo">Demo <span aria-hidden="true">↓</span></a>
-        <a class="button" href="#citation">BibTeX</a>
-      </div>
-      <p class="summary">TRACE-VLA grounds each future waypoint in scene evidence, uses uncertainty to decide when to search more, and uses risk to choose a trajectory.</p>
     </section>
 
-    <section class="container planning-section" id="demo" aria-labelledby="demo-title">
-      <div class="planning">
-        <div class="planning-head">
-          <h2 id="demo-title">Planning cases</h2>
-          <p>nuScenes · Paper Figure 3</p>
+    <section class="container" id="comparison" aria-labelledby="comparison-title">
+      <div class="section-heading">
+        <h2 id="comparison-title">Attention vs. uncertainty</h2>
+        <div class="compare-toolbar">
+          <div class="segmented" role="group" aria-label="Camera overlay">
+            <button type="button" data-overlay="compare" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M8 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M16 5h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-4"/></svg> Compare</button>
+            <button type="button" data-overlay="attention" aria-pressed="false">Attention</button>
+            <button type="button" data-overlay="uncertainty" aria-pressed="false">Uncertainty</button>
+            <button type="button" data-overlay="difference" aria-pressed="false">Difference</button>
+          </div>
+          <button class="icon-button" id="overlay-zoom" aria-label="Enlarge overlay" title="Enlarge overlay" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
         </div>
+      </div>
+      <figure class="compare-figure">
+        <div class="overlay-stage" id="overlay-stage">
+          <img id="overlay-image" width="1920" height="720" alt="" hidden>
+          <div class="split-overlay" id="split-overlay">
+            <img src="assets/images/uncertainty.webp" fetchpriority="high" draggable="false" width="1920" height="720" alt="Uncertainty around the planned left turn and the pedestrian at the corner">
+            <img src="assets/images/attention.webp" fetchpriority="high" draggable="false" width="1920" height="720" alt="Decoder attention distributed across six aligned camera views">
+            <span class="split-line" aria-hidden="true"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></span></span>
+            <span class="split-caption left">Attention</span>
+            <span class="split-caption right">Uncertainty</span>
+          </div>
+        </div>
+        <div id="difference-key" hidden>
+          <span>Attention</span><span class="color-scale" aria-hidden="true"></span><span>Uncertainty</span>
+        </div>
+        <div id="split-controls" class="split-controls">
+          <label for="overlay-split">Attention reveal</label>
+          <input id="overlay-split" type="range" min="0" max="100" value="32" aria-valuetext="32 percent attention">
+          <output id="split-output" for="overlay-split">32%</output>
+        </div>
+        <figcaption id="overlay-caption">Drag the divider to see how uncertainty highlights the planned turn and the pedestrian at the corner.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="scene-replay" aria-labelledby="replay-title">
+      <div class="section-heading">
+        <h2 id="replay-title">Six-camera replay</h2>
+        <div class="replay-info">
+          <span>nuScenes · scene-0330 <span class="scene-rate">39 keyframes at 2 Hz</span></span>
+          <button class="button" id="jump-to-sample" type="button" aria-label="Pause at the Figure 4 sample, 0.5 seconds"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 8h18M3 16h18M8 4v4m8-4v4M8 16v4m8-4v4"/></svg> Figure 4 frame</button>
+        </div>
+      </div>
+      <figure class="motion-demo">
+        <video width="1920" height="852" controls playsinline preload="none"
+          poster="assets/images/scene-0330-poster.webp"
+          aria-label="Attention and uncertainty across 39 keyframes of nuScenes scene-0330">
+          <source src="assets/videos/scene-0330.mp4" type="video/mp4">
+          <a href="assets/videos/scene-0330.mp4">Open the six-camera replay</a>
+        </video>
+        <figcaption>Blue shows stronger attention and orange shows stronger uncertainty within each frame. Frame 2 matches the sample in Figure 4.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container planning-section" id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <h2 id="demo-title">Planning cases</h2>
+        <span>nuScenes · Figure 3</span>
+      </div>
+      <div class="planning">
         <div class="case-tabs" role="tablist" aria-label="Planning cases">
           <button id="case-tab-1" role="tab" type="button" aria-selected="true" aria-controls="case-panel"><span class="case-number">01</span> Pedestrians near a turn</button>
           <button id="case-tab-2" role="tab" type="button" aria-selected="false" aria-controls="case-panel" tabindex="-1"><span class="case-number">02</span> Vehicle in the corridor</button>
@@ -84,14 +142,14 @@
         <div class="case-panel" id="case-panel" role="tabpanel" aria-labelledby="case-tab-1">
           <div class="case-visual">
             <div class="case-toolbar">
-              <div class="segmented dark" role="group" aria-label="Case view">
+              <div class="segmented" role="group" aria-label="Case view">
                 <button type="button" data-case-view="cameras" aria-pressed="true">Six cameras</button>
                 <button type="button" data-case-view="trajectories" aria-pressed="false">BEV &amp; trajectories</button>
               </div>
               <button class="text-button" id="full-case" type="button">Full figure <span aria-hidden="true">↗</span></button>
             </div>
             <button class="image-button case-image" id="case-zoom" type="button" aria-label="Enlarge six camera views">
-              <img id="case-image" src="assets/images/case-1-cameras.webp" width="898" height="337" alt="Six camera views of a turn with pedestrians near the path">
+              <img id="case-image" loading="lazy" src="assets/images/case-1-cameras.webp" width="898" height="337" alt="Six camera views of a turn with pedestrians near the path">
             </button>
             <p class="case-key" id="case-key">Warm overlays indicate risk-aware relevance. Select BEV &amp; trajectories to compare the planned paths.</p>
           </div>
@@ -115,105 +173,41 @@
           </div>
         </div>
       </div>
-      <p class="figure-note">Three static open-loop cases. ADE compares OpenDriveVLA with the selected TRACE-VLA trajectory. <a href="#scene-replay">Watch the six-camera replay ↓</a></p>
+      <p class="figure-note">In each open-loop case, average displacement error (ADE) is shown for OpenDriveVLA and then TRACE-VLA.</p>
     </section>
 
-    <section class="section container" id="motivation" aria-labelledby="motivation-title">
+    <section class="section container" id="method" aria-labelledby="method-title">
       <div class="section-heading">
-        <p class="eyebrow">Motivation</p>
-        <h2 id="motivation-title">When Should an Autonomous Vehicle Think More?</h2>
-        <p>A visible pedestrian can require immediate braking even when the relevant evidence is clear. Occlusion can make both the evidence and the safety outcome uncertain, warranting more search.</p>
+        <h2 id="method-title">TRACE-VLA framework</h2>
+        <button class="button" type="button" data-zoom="assets/images/figure-2.webp" data-caption="Figure 2 · TRACE-VLA framework"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg> Enlarge</button>
       </div>
-      <div class="motivation-grid" role="group" aria-label="Motivating scenes from Figure 1">
-        <button type="button" data-motivation="0" aria-pressed="true"><img src="assets/images/motivation-1.webp" width="530" height="536" loading="lazy" alt="Clear hazard, high risk, low uncertainty, brake"></button>
-        <button type="button" data-motivation="1" aria-pressed="false"><img src="assets/images/motivation-2.webp" width="528" height="536" loading="lazy" alt="Occluded target, medium risk, high uncertainty, slow and expand"></button>
-        <button type="button" data-motivation="2" aria-pressed="false"><img src="assets/images/motivation-3.webp" width="530" height="536" loading="lazy" alt="Clear road, low risk, low uncertainty, proceed"></button>
-      </div>
-      <div class="motivation-caption"><span>Figure 1 · Risk and uncertainty across three representative scenes</span><button class="text-button" type="button" data-zoom="assets/images/figure-1.webp" data-caption="Figure 1 · Risk and uncertainty" data-alt="Clear hazard: brake. Occluded target: slow and expand. Clear road: proceed.">Full figure ↗</button></div>
-      <p class="motivation-copy" id="motivation-copy" aria-live="polite">A clearly visible pedestrian is directly in the ego corridor. The conflict is high-risk and the evidence supports braking.</p>
-      <dl class="concepts">
-        <div><dt>Grounding ambiguity</dt><dd>How uncertain is the assignment of scene, agent, or map evidence to a waypoint?</dd></div>
-        <div><dt>Action-safety uncertainty</dt><dd>How much evidence supports a safe or unsafe outcome at that waypoint?</dd></div>
-        <div><dt>Trajectory risk</dt><dd>How consequential are the predicted interactions along the candidate path?</dd></div>
-      </dl>
+      <figure class="method-figure">
+        <button class="image-button" data-zoom="assets/images/figure-2.webp" data-caption="Figure 2 · TRACE-VLA architecture" type="button" aria-label="Enlarge the TRACE-VLA architecture">
+          <img src="assets/images/figure-2.webp" width="2800" height="1334" loading="lazy" alt="TRACE-VLA architecture from multi-view observations and structured tokens through TIG, grounded risk reasoning, and uncertainty-guided planning">
+        </button>
+        <figcaption>TRACE-VLA links waypoints to scene evidence. Uncertainty triggers a wider search and risk guides the final selection.</figcaption>
+      </figure>
     </section>
 
-    <div class="section-band">
-      <section class="section container" id="method" aria-labelledby="method-title">
-        <div class="section-heading">
-          <p class="eyebrow">Method</p>
-          <h2 id="method-title">From waypoint evidence to trajectory selection</h2>
-          <p>One scene encoding serves the nominal pass and any expansion. Grounded waypoint features connect reasoning, uncertainty estimation, and motion decoding.</p>
+    <div class="container extra">
+      <details id="motivation">
+        <summary>Risk and uncertainty</summary>
+        <div class="motivation-grid" role="group" aria-label="Motivating scenes from Figure 1">
+          <button type="button" data-motivation="0" aria-pressed="true"><img src="assets/images/motivation-1.webp" width="530" height="536" loading="lazy" alt="Clear hazard, high risk, low uncertainty, brake"></button>
+          <button type="button" data-motivation="1" aria-pressed="false"><img src="assets/images/motivation-2.webp" width="528" height="536" loading="lazy" alt="Occluded target, medium risk, high uncertainty, slow and expand"></button>
+          <button type="button" data-motivation="2" aria-pressed="false"><img src="assets/images/motivation-3.webp" width="530" height="536" loading="lazy" alt="Clear road, low risk, low uncertainty, proceed"></button>
         </div>
-        <figure class="method-figure">
-          <button class="image-button" data-zoom="assets/images/figure-2.webp" data-caption="Figure 2 · TRACE-VLA architecture" type="button" aria-label="Enlarge the TRACE-VLA architecture">
-            <img src="assets/images/figure-2.webp" width="2800" height="1334" loading="lazy" alt="TRACE-VLA architecture from multi-view observations and structured tokens through TIG, grounded risk reasoning, and uncertainty-guided planning">
-          </button>
-          <figcaption><span>Figure 2 · TRACE-VLA architecture</span><span>Click to enlarge ↗</span></figcaption>
-        </figure>
-        <ol class="method-flow">
-          <li><span>TIG</span><h3>Trajectory-Indexed Grounding</h3><p>For every candidate and future waypoint, TIG retrieves a sparse set of scene, agent, and map tokens. The decoded trajectory and risk reasoning share these grounded features.</p></li>
-          <li><span>GERR</span><h3>Grounded Evidential Risk Reasoning</h3><p>The Grounded Chain-of-Risk describes waypoint-conditioned conflicts. Assignment ambiguity and evidential safe/unsafe strength quantify two sources of uncertainty.</p></li>
-          <li><span>UGTP</span><h3>Uncertainty-Guided Trajectory Planning</h3><p>High uncertainty can trigger one wider pass. Feasibility and risk-aware ranking select a plan or abstain. Post-hoc calibration provides an unsafe probability and a coverage-controlled trajectory set.</p></li>
-        </ol>
-      </section>
-    </div>
-
-    <div class="section-band">
-      <section class="section container" id="comparison" aria-labelledby="comparison-title">
-        <div class="section-heading">
-          <p class="eyebrow">Six-camera analysis</p>
-          <h2 id="comparison-title">Attention vs. uncertainty</h2>
-          <p>Decoder self-attention aggregates broad visual context. The uncertainty projection emphasizes the selected route and interactions that affect its reliability.</p>
-        </div>
-        <div class="compare-toolbar">
-          <div class="segmented" role="group" aria-label="Camera overlay">
-            <button type="button" data-overlay="difference" aria-pressed="true">Difference</button>
-            <button type="button" data-overlay="attention" aria-pressed="false">Attention</button>
-            <button type="button" data-overlay="uncertainty" aria-pressed="false">Uncertainty</button>
-            <button type="button" data-overlay="compare" aria-pressed="false">Compare</button>
-          </div>
-          <button class="text-button" id="overlay-zoom" type="button">Enlarge overlay ↗</button>
-        </div>
-        <figure class="compare-figure">
-          <div class="overlay-stage" id="overlay-stage">
-            <img id="overlay-image" src="assets/images/figure-4.webp" width="1500" height="625" loading="lazy" alt="Figure 4 signed difference in six cameras. Blue indicates stronger attention and vermilion stronger uncertainty.">
-            <div class="split-overlay" id="split-overlay" hidden>
-              <img data-src="assets/images/uncertainty.webp" draggable="false" width="1920" height="720" alt="Uncertainty projection across six cameras">
-              <img data-src="assets/images/attention.webp" draggable="false" width="1920" height="720" alt="Aligned decoder attention across six cameras">
-              <span class="split-line" aria-hidden="true"></span>
-              <span class="split-caption left">Attention</span><span class="split-caption right">Uncertainty</span>
-            </div>
-          </div>
-          <div id="split-controls" class="split-controls" hidden>
-            <label for="overlay-split">Attention reveal</label>
-            <input id="overlay-split" type="range" min="0" max="100" value="50" aria-valuetext="50 percent attention">
-            <output id="split-output" for="overlay-split">50%</output>
-          </div>
-          <figcaption id="overlay-caption">Figure 4 · Case 01. Blue indicates stronger attention, vermilion indicates stronger uncertainty, and transparent regions indicate weak or similar responses.</figcaption>
-        </figure>
-        <div class="motion-demo" id="scene-replay">
-          <div class="motion-demo-heading">
-            <h3>Six-camera replay</h3>
-            <p>nuScenes scene-0330 · 39 keyframes · 2 Hz playback</p>
-          </div>
-          <video width="1920" height="852" controls playsinline preload="none"
-            poster="assets/images/scene-0330-poster.webp"
-            aria-label="Attention and uncertainty across 39 keyframes of nuScenes scene-0330">
-            <source src="assets/videos/scene-0330.mp4" type="video/mp4">
-            <a href="assets/videos/scene-0330.mp4">Open the six-camera replay</a>
-          </video>
-          <p class="motion-demo-note">The second keyframe corresponds to the sample shown in Figure 4. The replay recomputes decoder self-attention using the Figure 4 checkpoint and uses the corresponding cached plan, CoR risk, and fused uncertainty for each keyframe. Overlay colors compare spatial responses within each keyframe.</p>
-        </div>
-      </section>
-    </div>
-
-    <section class="section container results" id="results" aria-labelledby="results-title">
-      <div class="section-heading">
-        <p class="eyebrow">Quantitative results</p>
-        <h2 id="results-title">Open-loop planning on nuScenes</h2>
-        <p>Three-second ego trajectories evaluated under ST-P3 and UniAD. L2 measures displacement from the recorded trajectory in meters. Collision is the open-loop metric under each protocol.</p>
-      </div>
+        <div class="motivation-caption"><span>Figure 1 · Risk and uncertainty across three representative scenes</span><button class="text-button" type="button" data-zoom="assets/images/figure-1.webp" data-caption="Figure 1 · Risk and uncertainty" data-alt="Clear hazard: brake. Occluded target: slow and expand. Clear road: proceed.">Full figure ↗</button></div>
+        <p class="motivation-copy" id="motivation-copy" aria-live="polite">A clearly visible pedestrian is directly in the ego corridor. The conflict is high-risk and the evidence supports braking.</p>
+        <dl class="concepts">
+          <div><dt>Grounding ambiguity</dt><dd>How uncertain is the assignment of scene, agent, or map evidence to a waypoint?</dd></div>
+          <div><dt>Action-safety uncertainty</dt><dd>How much evidence supports a safe or unsafe outcome at that waypoint?</dd></div>
+          <div><dt>Trajectory risk</dt><dd>How consequential are the predicted interactions along the candidate path?</dd></div>
+        </dl>
+      </details>
+      <details id="results">
+        <summary>Quantitative results</summary>
+        <p class="results-intro">Open-loop planning on nuScenes over three seconds. L2 measures displacement from the recorded trajectory in meters. Collision rates follow the ST-P3 and UniAD protocols.</p>
       <div class="results-summary">
         <div><span>ST-P3 average L2</span><strong>0.28 <small>m</small></strong><span>OpenDriveVLA-3B · 0.33 m</span></div>
         <div><span>UniAD average L2</span><strong>0.53 <small>m</small></strong><span>OpenDriveVLA-3B · 0.67 m</span></div>
@@ -321,14 +315,9 @@
 <tr class="highlight"><th scope="row">Full TIG</th><td>Yes / Yes / Yes / Yes</td><td>0.29</td><td>0.08</td><td>0.55</td><td>0.26</td></tr>
 </tbody></table></div><p class="table-note">Design bits, in order: assignment, time indexing, tracked-agent XY, and candidate-by-time queries. Candidate reranking is disabled.</p></details>
 </div>
-    </section>
-
-    <div class="section-band">
-      <section class="section container citation" id="citation" aria-labelledby="citation-title">
-        <div class="section-heading">
-          <p class="eyebrow">Citation</p>
-          <h2 id="citation-title">Cite TRACE-VLA</h2>
-        </div>
+      </details>
+      <details id="citation">
+        <summary>Cite TRACE-VLA</summary>
         <div class="citation-box">
           <div><span>BibTeX</span><button class="button small" id="copy-bibtex" type="button">Copy BibTeX</button></div>
           <pre id="bibtex" tabindex="0">@inproceedings{zhao2027tracevla,
@@ -339,18 +328,39 @@
 }</pre>
           <p class="sr-only" id="copy-status" role="status"></p>
         </div>
-      </section>
+      </details>
     </div>
   </main>
   <footer class="container footer">
-    <div><a class="brand" href="#top"><img src="assets/icons/trace.svg" width="27" height="27" alt=""> TRACE-VLA</a><p>AAAI Conference on Artificial Intelligence · 2027</p></div>
+    <div><a class="brand" href="#top"><img src="assets/icons/trace.svg?v=2" width="27" height="27" alt=""> TRACE-VLA</a><p>AAAI Conference on Artificial Intelligence · 2027</p></div>
     <div class="footer-links">
       <a href="https://zhiguozhao.github.io/en/">Zhiguo Zhao</a>
       <a href="mailto:2410805@tongji.edu.cn">Contact</a>
       <a href="https://github.com/ZhiguoZhao/TRACE-VLA">GitHub</a>
     </div>
-    <p class="credits">Driving examples adapt <a href="https://www.nuscenes.org/">nuScenes</a> imagery (<a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.html">Caesar et al., CVPR 2020</a>) with crops, trajectory annotations, and overlays. The nuScenes-derived imagery is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Page design references <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, <a href="https://nerfies.github.io/">Nerfies</a>, and <a href="https://opendrivelab.com/DriveLM/">DriveLM</a>.</p>
+    <p class="credits">Driving examples adapt <a href="https://www.nuscenes.org/">nuScenes</a> imagery (<a href="https://openaccess.thecvf.com/content_CVPR_2020/html/Caesar_nuScenes_A_Multimodal_Dataset_for_Autonomous_Driving_CVPR_2020_paper.html">Caesar et al., CVPR 2020</a>) with crops, trajectory annotations, and overlays. The nuScenes-derived imagery is shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Layout inspired by the <a href="https://research-template.roman.technology/">Academic Project Page Template</a> and <a href="https://github.com/seemandhar/paper-template">NERFIFY</a>.</p>
   </footer>
+  <dialog class="lightbox" id="compare-dialog" aria-labelledby="compare-dialog-title">
+    <div class="lightbox-header">
+      <h2 id="compare-dialog-title">Compare<span> attention and uncertainty</span></h2>
+      <form method="dialog">
+        <select id="compare-camera" class="button small" aria-label="Camera view">
+          <option value="all">All cameras</option>
+          <optgroup label="Front cameras">
+            <option value="0">Front left</option>
+            <option value="1">Front</option>
+            <option value="2">Front right</option>
+          </optgroup>
+          <optgroup label="Rear cameras">
+            <option value="3">Rear left</option>
+            <option value="4">Rear</option>
+            <option value="5">Rear right</option>
+          </optgroup>
+        </select>
+        <button class="button small" type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+      </form>
+    </div>
+  </dialog>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-header">
       <h2 id="lightbox-title">Research figure</h2>

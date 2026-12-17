@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="244" viewBox="0 0 1440 244" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" x2="1440">
+      <stop stop-color="#507edc" stop-opacity=".30"/>
+      <stop offset=".265" stop-color="#507edc" stop-opacity="0"/>
+      <stop offset=".735" stop-color="#507edc" stop-opacity="0"/>
+      <stop offset="1" stop-color="#507edc" stop-opacity=".30"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#fade)" stroke-width="1.15">
+    <path d="M-5 203C193 203 98 47 403 47M-5 186C153 186 109 35 405 35M-5 169C132 169 101 23 411 23M-5 152C121 152 93 11 411 11M-5 220C211 220 105 59 410 59M-5 237C220 237 132 71 412 71"/>
+    <path d="M1037 191C1302 191 1214 37 1445 37M1037 174C1288 174 1207 21 1445 21M1037 157C1271 157 1202 5 1445 5M1037 208C1317 208 1221 53 1445 53M1037 225C1323 225 1237 69 1445 69M1037 242C1333 242 1254 85 1445 85"/>
+  </g>
+</svg>

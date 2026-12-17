@@ -150,10 +150,10 @@ for (const button of motivation) {
 }
 
 const overlays = {
-  difference: ["figure-4", "Figure 4 · Case 01. Blue indicates stronger attention, vermilion indicates stronger uncertainty, and transparent regions indicate weak or similar responses."],
-  attention: ["attention", "Decoder self-attention overlay · Case 01. Attention is averaged over heads and trajectory-token queries."],
-  uncertainty: ["uncertainty", "Uncertainty projection · Case 01. The projection emphasizes selected-route regions and risk-weighted interactions."],
-  compare: [null, "Drag the slider to compare the aligned decoder attention and uncertainty overlays from the source montage."],
+  compare: [null, $("#overlay-caption").textContent],
+  attention: ["attention.webp", "The decoder attends to regions across all six views. Attention is averaged over heads and trajectory queries."],
+  uncertainty: ["uncertainty.webp", "The uncertainty projection highlights the planned turn and nearby pedestrians."],
+  difference: ["difference.jpg", "Blue indicates stronger attention, orange indicates stronger uncertainty, and transparent regions show weak or similar responses."],
 };
 const overlayButtons = $$("[data-overlay]");
 const overlayImage = $("#overlay-image");
@@ -161,7 +161,7 @@ const overlayStage = $("#overlay-stage");
 const splitOverlay = $("#split-overlay");
 const splitControls = $("#split-controls");
 const overlayZoom = $("#overlay-zoom");
-let overlayMode = "difference";
+let overlayMode = "compare";
 
 for (const button of overlayButtons) {
   button.addEventListener("click", () => {
@@ -170,30 +170,25 @@ for (const button of overlayButtons) {
     const split = overlayMode === "compare";
     pressed(overlayButtons, button);
     $("#overlay-caption").textContent = description;
+    $("#difference-key").hidden = overlayMode !== "difference";
     overlayImage.hidden = split;
     splitOverlay.hidden = splitControls.hidden = !split;
-    overlayZoom.hidden = split;
-    if (split) {
-      for (const image of splitOverlay.querySelectorAll("img[data-src]")) {
-        image.src = image.dataset.src;
-        image.removeAttribute("data-src");
-      }
-    } else {
-      overlayImage.src = `assets/images/${file}.webp`;
-      overlayImage.width = overlayMode === "difference" ? 1500 : 1920;
-      overlayImage.height = overlayMode === "difference" ? 625 : 720;
+    if (!split) {
+      overlayImage.src = `assets/images/${file}`;
       overlayImage.alt = description;
     }
   });
 }
 
+const compareFigure = $(".compare-figure");
 const splitSlider = $("#overlay-split");
 function renderSplit() {
-  splitOverlay.style.setProperty("--split", `${splitSlider.value}%`);
+  compareFigure.style.setProperty("--split", `${splitSlider.value}%`);
   $("#split-output").value = `${splitSlider.value}%`;
   splitSlider.setAttribute("aria-valuetext", `${splitSlider.value} percent attention`);
 }
 splitSlider.addEventListener("input", renderSplit);
+renderSplit();
 let dragPointer;
 function dragSplit(event) {
   const { left, width } = overlayStage.getBoundingClientRect();
@@ -210,9 +205,76 @@ splitOverlay.addEventListener("pointermove", (event) => {
   if (event.pointerId === dragPointer) dragSplit(event);
 });
 splitOverlay.addEventListener("lostpointercapture", () => { dragPointer = undefined; });
+
+// Reuse the live figure in the larger view so the divider stays under user control.
+const compareDialog = $("#compare-dialog");
+const cameraMenu = $("#compare-camera");
+function selectCamera() {
+  // The source montage has three columns and two rows, in camera menu order.
+  const single = cameraMenu.value !== "all";
+  const index = single ? Number(cameraMenu.value) : 0;
+  overlayStage.classList.toggle("single-camera", single);
+  overlayStage.style.setProperty("--column", `${(index % 3) * 100}%`);
+  overlayStage.style.setProperty("--row", `${Math.floor(index / 3) * 100}%`);
+  $("#overlay-caption").textContent = single && overlayMode === "compare"
+    ? "Drag across the image to compare attention and uncertainty in this view."
+    : overlays[overlayMode][1];
+}
+cameraMenu.addEventListener("change", selectCamera);
 overlayZoom.addEventListener("click", () => {
-  openFigure(overlayImage.src, overlays[overlayMode][1], overlayZoom);
+  const active = overlayButtons.find(button => button.dataset.overlay === overlayMode);
+  $("#compare-dialog-title").firstChild.textContent = active.textContent.trim();
+  $("#compare-dialog-title span").hidden = overlayMode !== "compare";
+  $("#comparison").style.minHeight = `${$("#comparison").offsetHeight}px`;
+  compareDialog.append(compareFigure);
+  cameraMenu.value = window.matchMedia("(max-width: 700px)").matches ? "1" : "all";
+  selectCamera();
+  compareDialog.showModal();
 });
+compareDialog.addEventListener("click", event => {
+  if (event.target === compareDialog) compareDialog.close();
+});
+compareDialog.addEventListener("close", () => {
+  cameraMenu.value = "all";
+  selectCamera();
+  $("#comparison").append(compareFigure);
+  $("#comparison").style.minHeight = "";
+  overlayZoom.focus({ preventScroll: true });
+});
+
+const video = $("#scene-replay video");
+$("#jump-to-sample").addEventListener("click", () => {
+  video.pause();
+  if (video.readyState === 0) {
+    video.addEventListener("loadedmetadata", () => { video.currentTime = 0.5; }, { once: true });
+    video.load();
+  } else {
+    video.currentTime = 0.5;
+  }
+});
+
+const sectionLinks = $$(".site-header nav a");
+const sections = sectionLinks.map(link => $(link.hash));
+function highlightSection() {
+  const edge = Math.min(260, window.innerHeight * 0.35);
+  const current = sections.filter(section => section.getBoundingClientRect().top <= edge).pop() ?? sections[0];
+  for (const link of sectionLinks) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("scroll", highlightSection, { passive: true });
+window.addEventListener("resize", highlightSection);
+highlightSection();
+
+// Also support direct links to the collapsed paper sections.
+function openDetailsForHash() {
+  const section = document.getElementById(location.hash.slice(1));
+  if (section?.matches(".extra > details")) section.open = true;
+}
+window.addEventListener("hashchange", openDetailsForHash);
+$('a[href="#citation"]').addEventListener("click", () => { $("#citation").open = true; });
+openDetailsForHash();
 
 const resultTabs = $$(".result-tabs [role=tab]");
 tabs(resultTabs, (index) => {

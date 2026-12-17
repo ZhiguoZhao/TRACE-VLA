@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="TRACE-VLA">
-  <rect width="40" height="40" rx="9" fill="#10203a"/>
-  <path d="M11 29c3-7 18-6 18-18" fill="none" stroke="#8cbaff" stroke-width="2.6" stroke-linecap="round"/>
-  <g fill="#f9c76b"><circle cx="11" cy="29" r="2.5"/><circle cx="21.5" cy="22.7" r="2.5"/><circle cx="29" cy="11" r="2.5"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 88" role="img" aria-label="TRACE-VLA">
+  <title>TRACE-VLA</title>
+  <defs>
+    <linearGradient id="bend" x1="0" y1="1" x2=".85" y2="0">
+      <stop stop-color="#192d85"/>
+      <stop offset=".56" stop-color="#2959ed"/>
+      <stop offset="1" stop-color="#318aff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bend)" d="M11 6h60C40 17 54 59 32 82H9c19-19 18-38 24-54H3Z"/>
+  <path fill="#122450" d="M94 15 89 30C67 30 76 62 62 82H40c21-27 6-63 54-67Z"/>
+  <circle cx="86" cy="10" r="7.5" fill="#fb8826" stroke="white" stroke-width="3"/>
 </svg>
